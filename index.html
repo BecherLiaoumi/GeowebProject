@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Israel & Palestine: Territorial Evolution (1920–2026)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, -apple-system, sans-serif; color: #0f172a; overflow: hidden; }
+    #map { width: 100vw; height: 100vh; }
+
+    #panel {
+      position: absolute; top: 12px; left: 52px; z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 12px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      width: 320px;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+    }
+    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    h1 { font-size: 14px; font-weight: 700; color: #0f172a; }
+    .badge-year {
+      background: #0f172a; color: #fff; font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+    }
+    #era-title { font-size: 12.5px; font-weight: 600; color: #1e40af; margin-bottom: 6px; }
+
+    input[type=range] {
+      width: 100%; accent-color: #0f172a; cursor: pointer; margin: 2px 0; height: 5px;
+    }
+    .quick-pills {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin: 5px 0 10px;
+    }
+    .pill {
+      text-align: center; font-size: 10.5px; font-weight: 600;
+      padding: 3px 0; border-radius: 5px; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: #334155; cursor: pointer; transition: all 0.15s;
+    }
+    .pill:hover, .pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    .bar-wrap { margin-bottom: 8px; }
+    .bar-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; margin-bottom: 3px; }
+    .bar-track {
+      height: 6px; width: 100%; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex;
+    }
+    #bar-pal { background: #16a34a; height: 100%; transition: width 0.3s ease; }
+    #bar-isr { background: #2563eb; height: 100%; transition: width 0.3s ease; }
+
+    #era-desc { font-size: 11.5px; line-height: 1.4; color: #334155; margin-bottom: 8px; }
+
+    .footer-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 6px;
+    }
+    .footer-meta a { color: #2563eb; text-decoration: none; font-weight: 600; }
+    .footer-meta a:hover { text-decoration: underline; }
+
+    .legend {
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
+      padding: 8px 12px; border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      font-size: 11px; line-height: 18px; color: #1e293b;
+    }
+    .legend i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <div class="header-row">
+      <h1>Israel & Palestine (1920–2026)</h1>
+      <span class="badge-year" id="year-badge">1920</span>
+    </div>
+    <div id="era-title">British Mandate for Palestine</div>
+
+    <input type="range" id="slider" min="1920" max="2026" value="1920">
+    <div class="quick-pills" id="pills">
+      <button class="pill active" data-year="1920">1920</button>
+      <button class="pill" data-year="1947">1947</button>
+      <button class="pill" data-year="1949">1949</button>
+      <button class="pill" data-year="1967">1967</button>
+      <button class="pill" data-year="1995">1995</button>
+      <button class="pill" data-year="2026">2026</button>
+    </div>
+
+    <div class="bar-wrap">
+      <div class="bar-labels">
+        <span style="color:#15803d" id="pal-pct">Palestine: ~94%</span>
+        <span style="color:#1d4ed8" id="isr-pct">Israel: ~6%</span>
+      </div>
+      <div class="bar-track">
+        <div id="bar-pal" style="width:94%"></div>
+        <div id="bar-isr" style="width:6%"></div>
+      </div>
+    </div>
+
+    <p id="era-desc"></p>
+
+    <div class="footer-meta">
+      <span>UNISPAL · UN OCHA · NE</span>
+      <a id="wiki-link" href="https://en.wikipedia.org/wiki/Mandatory_Palestine" target="_blank" rel="noopener">Wikipedia ↗</a>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js?v=12"></script>
+</body>
+</html>
